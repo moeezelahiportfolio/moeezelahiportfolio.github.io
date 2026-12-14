@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Moeez Elahi | Full-Stack Software Engineer</title>
+  <meta name="description" content="Portfolio of Muhammad Moeez Elahi — Full-Stack Software Engineer specializing in React.js, Next.js, Flutter, Python, FastAPI, and AI Healthcare Systems." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-extrabold text-lg tracking-tight flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-center font-black">M</span>
+        <span>Moeez Elahi</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-emerald-400 transition">Projects</a>
+        <a href="#experience" class="hover:text-emerald-400 transition">Experience</a>
+        <a href="#skills" class="hover:text-emerald-400 transition">Skills</a>
+        <a href="#education" class="hover:text-emerald-400 transition">Education</a>
+        <a href="#contact" class="hover:text-emerald-400 transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/mooeezzyy2026" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24">
+    <div class="max-w-3xl space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Full-Stack Software Engineer · Open to Global Opportunities
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+        Building scalable web, mobile, and <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">AI healthcare systems.</span>
+      </h1>
+      <p class="text-base sm:text-lg text-slate-400 leading-relaxed">
+        I'm <strong class="text-slate-200 font-semibold">Muhammad Moeez Elahi</strong>, a Software Engineering graduate from Sheffield Hallam University and Assistant Manager IT at Life Care Hospital & Research Institute. I architect full-stack platforms using <strong class="text-slate-200 font-medium">React.js, Next.js, Flutter, Python, FastAPI,</strong> and <strong class="text-slate-200 font-medium">AI Voice Agents</strong>.
+      </p>
+      <div class="flex flex-wrap items-center gap-4 pt-2">
+        <a href="#projects" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/20">
+          View Featured Work
+        </a>
+        <button onclick="copyEmail()" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition cursor-pointer">
+          Copy Email
+        </button>
+        <a href="https://linkedin.com/in/moeez-elahi" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl text-slate-400 hover:text-white text-sm font-medium transition">
+          LinkedIn ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section id="projects" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-900">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Selected Work</p>
+        <h2 class="text-3xl font-bold tracking-tight">Featured Projects</h2>
+      </div>
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 cursor-pointer">All</button>
+        <button onclick="filterProjects('ai')" data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 cursor-pointer">AI & Full-Stack</button>
+        <button onclick="filterProjects('web')" data-filter="web" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 cursor-pointer">Web Platforms</button>
+        <button onclick="filterProjects('mobile')" data-filter="mobile" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 cursor-pointer">Mobile & GIS</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6" id="projects-grid">
+      <!-- Project 1 -->
+      <article data-category="ai web" class="project-card group rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Featured · AI Voice SaaS</span>
+            <a href="https://github.com/mooeezzyy2026/ai-triage-saas" target="_blank" rel="noopener" class="text-xs font-medium text-slate-400 hover:text-emerald-400">Source Code ↗</a>
+          </div>
+          <h3 class="text-xl font-bold group-hover:text-emerald-400 transition">AI Clinical Triage & Urdu Voice Receptionist</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            24/7 bilingual (Urdu & English) hospital voice receptionist and clinical triage system. Integrates Vapi.ai WebRTC voice calls, Google Gemini clinical routing, FastAPI webhooks, and real-time Supabase PostgreSQL doctor lookups and appointment booking via mobile QR access.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-6">
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Next.js</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">FastAPI</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Python</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Vapi.ai</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Gemini API</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Supabase</span>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article data-category="web" class="project-card group rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">Production · Healthcare</span>
+            <a href="https://new.lcmi.pk" target="_blank" rel="noopener" class="text-xs font-medium text-slate-400 hover:text-emerald-400">Live Portal ↗</a>
+          </div>
+          <h3 class="text-xl font-bold group-hover:text-emerald-400 transition">Lifecare Medical Institute & Hospital Portals</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Architected and deployed the official web portal (new.lcmi.pk) and nursing college admissions platform using React.js, Next.js, Tailwind CSS, and Framer Motion, streamlining student admissions, faculty directories, and clinical information access.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-6">
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">React.js</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Next.js</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Tailwind CSS</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Framer Motion</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Node.js</span>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article data-category="mobile" class="project-card group rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-purple-500/15 text-purple-400 border border-purple-500/30">Enterprise Mobile</span>
+          </div>
+          <h3 class="text-xl font-bold group-hover:text-emerald-400 transition">Hospital Staff Management & Analytics App</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Cross-platform mobile application built with Flutter and Firebase to automate monthly HR duty rosters, enforce Role-Based Access Controls (RBAC), and provide real-time executive analytics on staff attendance and adoption.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-6">
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Flutter</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Dart</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Firebase</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">RBAC</span>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article data-category="mobile web" class="project-card group rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">GovTech · GIS</span>
+          </div>
+          <h3 class="text-xl font-bold group-hover:text-emerald-400 transition">Agricultural Field Data & GIS Monitoring Suite</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Digitized field officer data collection across regional agriculture departments using Flutter mobile apps, Python/Pandas automated reporting pipelines, and interactive Leaflet.js geospatial land-use maps—cutting manual paperwork by ~60%.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-6">
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Flutter</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Python</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Pandas</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs">Leaflet.js</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-900">
+    <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Career</p>
+    <h2 class="text-3xl font-bold tracking-tight mb-10">Work Experience</h2>
+    <div class="space-y-8 border-l-2 border-slate-800 pl-6 ml-2">
+      <div class="relative">
+        <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-slate-950"></span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold">Assistant Manager IT — Life Care Hospital & Research Institute</h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400">Jun 2026 – Present</span>
+        </div>
+        <p class="text-sm text-slate-400 mt-1">Peshawar, Pakistan</p>
+        <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+          <li>Architected and deployed the official medical institute portal (new.lcmi.pk) and nursing college web platform.</li>
+          <li>Built and deployed an internal Flutter & Firebase staff management mobile app with automated HR duty rosters and executive analytics.</li>
+          <li>Managed Hospital Information Management System (HIMS) workflows, RBAC security, and CI/CD pipelines via GitHub Actions.</li>
+        </ul>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 ring-4 ring-slate-950"></span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold">Software Development Placement — Bureau of Agriculture</h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-800 text-slate-300">Dec 2025 – Jun 2026</span>
+        </div>
+        <p class="text-sm text-slate-400 mt-1">Peshawar, Pakistan</p>
+        <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+          <li>Built cross-platform Flutter apps for field officers, reducing manual paper reporting by an estimated 60%.</li>
+          <li>Developed Python & Pandas data pipelines and interactive Leaflet.js GIS maps for regional crop monitoring.</li>
+        </ul>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 ring-4 ring-slate-950"></span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold">Software Developer (Industrial Sandwich Placement) — Technoversity</h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-800 text-slate-300">Sep 2020 – Sep 2021</span>
+        </div>
+        <p class="text-sm text-slate-400 mt-1">Sheffield, United Kingdom</p>
+        <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+          <li>Delivered full-stack web features and requirement engineering for UK clients in an Agile Scrum team.</li>
+          <li>Collaborated with QA teams on automated testing and technical documentation, reducing the defect backlog by 25%.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Education -->
+  <section id="skills" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-900 grid md:grid-cols-2 gap-12">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Stack</p>
+      <h2 class="text-2xl font-bold tracking-tight mb-6">Technical Skills</h2>
+      <div class="space-y-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <p class="font-semibold text-slate-200 mb-1">Frontend & Mobile</p>
+          <p class="text-slate-400">React.js, Next.js, TypeScript, Tailwind CSS, Framer Motion, Flutter, Dart, Android SDK, Leaflet.js</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <p class="font-semibold text-slate-200 mb-1">Backend, AI & Data</p>
+          <p class="text-slate-400">Python, FastAPI, Node.js, REST APIs, Google Gemini API, Vapi.ai, Pandas, NumPy, ASP.NET Core</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <p class="font-semibold text-slate-200 mb-1">Databases & DevOps</p>
+          <p class="text-slate-400">Supabase (PostgreSQL), Firebase, MongoDB, MS SQL Server, MySQL, Git/GitHub, Docker, GitHub Actions</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="education">
+      <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Academic</p>
+      <h2 class="text-2xl font-bold tracking-tight mb-6">Education</h2>
+      <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+        <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-emerald-500/15 text-emerald-400">2019 – 2023 · United Kingdom</span>
+        <h3 class="text-lg font-bold">Bachelor of Engineering (BEng) in Software Engineering</h3>
+        <p class="text-sm font-medium text-slate-300">Sheffield Hallam University — Sheffield, UK</p>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Completed a 12-month approved UK Industrial Sandwich Placement and a 40-credit Technical Computing Final Year Project architecting a full-stack Hospital Management System.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Footer -->
+  <footer id="contact" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-900">
+    <div class="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-900/40 border border-slate-800 p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Let’s build something impactful.</h2>
+        <p class="text-sm text-slate-400">Available for full-stack software engineering roles, healthcare IT architecture, and AI voice/web integrations.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="mailto:muhammadmoeezelahi@gmail.com" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+          muhammadmoeezelahi@gmail.com
+        </a>
+        <button onclick="copyEmail()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition cursor-pointer">
+          Copy Address
+        </button>
+      </div>
+    </div>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+      <p>© 2026 Muhammad Moeez Elahi. Hosted on GitHub Pages.</p>
+      <div class="flex gap-5">
+        <a href="https://github.com/mooeezzyy2026" target="_blank" rel="noopener" class="hover:text-slate-300">GitHub</a>
+        <a href="https://linkedin.com/in/moeez-elahi" target="_blank" rel="noopener" class="hover:text-slate-300">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Email copied to clipboard!
+  </div>
+
+  <script>
+    function copyEmail() {
+      navigator.clipboard.writeText('muhammadmoeezelahi@gmail.com');
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+
+    function filterProjects(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === category;
+        btn.className = active
+          ? 'filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 cursor-pointer'
+          : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 cursor-pointer';
+      });
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cats = card.dataset.category || '';
+        card.style.display = (category === 'all' || cats.includes(category)) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
